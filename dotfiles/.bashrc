@@ -13,3 +13,4 @@ anime() {
   nix develop --command npm run dev
   exit
 }
+. "$HOME/.local/share/../bin/env"

@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
+import QtQml.Models
 import Quickshell
 import Quickshell.Io
 import Quickshell.Hyprland
@@ -36,6 +37,22 @@ Rectangle {
             result.push(d);
         }
         return result;
+    }
+
+    // lives at the root (not inside the popup) so it stays connected even while the popup is closed
+    Instantiator {
+        model: Bluetooth.defaultAdapter ? Bluetooth.defaultAdapter.devices.values : []
+
+        delegate: Connections {
+            target: modelData
+            function onConnectedChanged() {
+                if (modelData.connected && modelData.icon && modelData.icon.indexOf("audio") === 0) {
+                    Quickshell.execDetached({
+                        command: [Quickshell.shellPath("scripts/bt-set-default-sink.sh"), modelData.address]
+                    })
+                }
+            }
+        }
     }
 
     onActiveChanged: focusGrab.active = active

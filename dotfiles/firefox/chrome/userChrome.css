@@ -155,7 +155,6 @@ fill: currentColor !important; -moz-context-properties: fill !important; list-st
     display: none !important;
 }
 
-#unified-extensions-button,
 #alltabs-button {
     display: none !important;
 }

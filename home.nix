@@ -42,6 +42,8 @@
 		wl-clipboard
 		vinegar
 		wireshark
+		zed-editor
+		brave
 	];
 
 	home.pointerCursor = {

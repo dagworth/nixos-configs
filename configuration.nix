@@ -9,6 +9,7 @@
 		./hardware-configuration.nix
 		./sys_modules/distrobox.nix
 		./sys_modules/hyprland.nix
+		./sys_modules/nvidia.nix
 		./sys_modules/overlays.nix
 		./sys_modules/sddm.nix
 		./sys_modules/shell.nix
