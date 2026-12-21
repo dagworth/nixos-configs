@@ -1,5 +1,1 @@
-sys_modules/secrets.nix
-sys_modules/cert.pem
 result
-.vscode
-hardware-configuration.nix

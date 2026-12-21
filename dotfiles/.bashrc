@@ -5,7 +5,7 @@ else
     pokeget random
 fi
 
-alias rb='sudo nixos-rebuild switch -I nixos-config=/home/larry/.config/nixos/configuration.nix'
+alias rb='sudo nixos-rebuild switch --flake /home/larry/.config/nixos#nixos'
 alias nc='cd ~/.config/nixos'
 
 anime() {

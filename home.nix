@@ -1,21 +1,64 @@
 { config, pkgs, ... }:
 
 {
-	imports = [
-		./home_modules/git.nix
-		./home_modules/vscode.nix
-		./home_modules/dotfiles.nix
-		./home_modules/discord.nix
-		./home_modules/firefox.nix
-	];
-	# Always match this version to your NixOS/Home-Manager release
-	home.stateVersion = "26.05";
-	# Let Home Manager manage itself
-	programs.home-manager.enable = true;
 	home.username = "larry";
 	home.homeDirectory = "/home/larry";
+	home.stateVersion = "26.05";
 
-	# User-specific packages that don't need root installation
+	programs.firefox = {
+		enable = true;
+
+		profiles.default = {
+			isDefault = true;
+			userChrome = ./dotfiles/firefox/chrome/userChrome.css;
+			settings = {
+				"toolkit.legacyUserProfileCustomizations.stylesheets" = true;
+				"font.default.x-western" = "sans-serif";
+				"font.name.sans-serif.x-western" = "Atkinson Hyperlegible";
+				"font.size.variable.x-western" = 15;
+				"xpinstall.signatures.required" = false;
+			};
+		};
+	};
+
+	programs.vscode = {
+		enable = true;
+		package = pkgs.vscode;
+
+		profiles.default.extensions = with pkgs.vscode-extensions; [
+			bbenoist.nix
+			dracula-theme.theme-dracula
+			vscode-icons-team.vscode-icons
+		];
+	};
+
+	programs.git = {
+		enable = true;
+		settings.user = {
+			name = "larry";
+			email = "larryhe360@gmail.com";
+		};
+	};
+
+	home.pointerCursor = {
+		name = "Bibata-Modern-Classic";
+		package = pkgs.bibata-cursors;
+		size = 24;
+		gtk.enable = true;
+	};
+
+	xdg.configFile = {
+		"hypr".source = ./dotfiles/hypr;
+		"quickshell".source = ./dotfiles/quickshell;
+		"kitty".source = ./dotfiles/kitty;
+		"rofi".source = ./dotfiles/rofi;
+		"Code/User/settings.json".source = ./dotfiles/vscode/settings.json;
+	};
+
+	home.file = {
+		".bashrc".source = ./dotfiles/.bashrc;
+	};
+
 	home.packages = with pkgs; [
 		btop
 		htop
@@ -43,19 +86,8 @@
 		vinegar
 		wireshark
 		zed-editor
-		brave
+		anki
+		quickshell
+		discord
 	];
-
-	home.pointerCursor = {
-		name = "Bibata-Modern-Classic";
-		package = pkgs.bibata-cursors;
-		size = 24;
-		gtk.enable = true;
-	};
-
-	home.sessionVariables = {
-		XDG_DATA_DIRS = "$XDG_DATA_DIRS:$HOME/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share";
-	};
-
-	programs.quickshell.enable = true;
 }
